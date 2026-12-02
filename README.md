@@ -4,6 +4,8 @@ Pattern Recognition Systems project (UTCN). Milestone: **design and implementati
 
 - `documentation.pdf` / `.tex`: the report. Section 3 covers the chosen solution, the block diagram,
   the implementation flow, the functionalities of the modules, the algorithms and the application usage.
+- `design_implementation_slides.pptx`: the presentation (8 slides + 3 hidden backups);
+  `design_implementation_talk.md`: what to say per slide and likely questions.
 - `read_data.py`: the first implemented module. It reads the dataset and turns each file name into a
   resistance value and its band colors.
 
