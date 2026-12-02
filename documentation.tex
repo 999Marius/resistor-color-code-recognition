@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{mathpazo}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\definecolor{accent}{RGB}{0,95,115}
+\definecolor{accentlight}{RGB}{232,243,245}
+\definecolor{ink}{RGB}{31,42,48}
+\definecolor{graylight}{RGB}{238,241,242}
+\definecolor{grayline}{RGB}{154,165,170}
+\definecolor{rulegray}{RGB}{201,208,211}
+\definecolor{muted}{RGB}{90,100,105}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,calc}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=accent,urlcolor=accent]{hyperref}
+\urlstyle{same}
+\Urlmuskip=0mu plus 2mu
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[skins]{tcolorbox}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=3em
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\linespread{1.08}
+
+% headings, running header and footer, callout box, table header cell
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.7em}{}[{\color{rulegray}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Automatic Resistance Estimation}
+\fancyhead[R]{\small\color{muted}Pattern Recognition Systems}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{rulegray}\hrule width\headwidth height\headrulewidth}}
+\setlength{\headheight}{15pt}
+\newtcolorbox{callout}{enhanced,sharp corners,frame hidden,colback=graylight,
+  borderline west={2.5pt}{0pt}{accent},left=7pt,right=6pt,top=3pt,bottom=3pt,
+  before skip=6pt,after skip=6pt}
+\newcommand{\hcell}[1]{\textcolor{white}{\textbf{#1}}}
+
+% Citations: [n] is a link to the source itself (DOI, arXiv, journal, repository)
+\makeatletter
+\newcommand{\setsrc}[2]{\expandafter\gdef\csname cite@#1\endcsname{\href{#2}{\@nameuse{b@#1}}}}
+\newcommand{\citeone}[1]{\@ifundefined{cite@#1}{\@nameuse{b@#1}}{\@nameuse{cite@#1}}}
+\def\@citelist#1,#2\@nil{\citeone{#1}\ifx\relax#2\relax\else, \@citelist#2\@nil\fi}
+\DeclareRobustCommand{\cite}[1]{[\@citelist#1,\@nil]}
+\makeatother
+
+\setsrc{iec60063}{https://webstore.iec.ch/publication/22011}
+\setsrc{duda2001}{https://openlibrary.org/works/OL454357W}
+\setsrc{wpcolor}{https://en.wikipedia.org/wiki/Electronic_color_code}
+\setsrc{hires2026}{https://arxiv.org/abs/2606.30179}
+\setsrc{jetsur}{https://journals.usm.edu.ph/jetsur/index.php/online/article/view/46}
+\setsrc{aco2023}{https://doi.org/10.17977/um018v6i12023p15-23}
+\setsrc{roboflow}{https://universe.roboflow.com/asfandyar-khan-sioha/resistor_value}
+\setsrc{resistornet}{https://github.com/eralpozcan/ResistorNet-Dataset}
+\setsrc{whattheohm}{https://github.com/barrettotte/what-the-ohm}
+\setsrc{demir2018}{https://doi.org/10.1109/IS.2018.8710533}
+\setsrc{bello2016}{https://doi.org/10.1117/1.JEI.25.6.061406}
+\setsrc{cover1967}{https://doi.org/10.1109/TIT.1967.1053964}
+\setsrc{cortes1995}{https://doi.org/10.1007/BF00994018}
+\setsrc{sklearn}{https://jmlr.org/papers/v12/pedregosa11a.html}
+\setsrc{jolliffe2002}{https://doi.org/10.1007/b98835}
+\setsrc{fisher1936}{https://doi.org/10.1111/j.1469-1809.1936.tb02137.x}
+\setsrc{tenenbaum2000}{https://doi.org/10.1126/science.290.5500.2319}
+\setsrc{vandermaaten2008}{https://jmlr.org/papers/v9/vandermaaten08a.html}
+\setsrc{evanamos}{https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.jpg}
+\setsrc{otsu1979}{https://doi.org/10.1109/TSMC.1979.4310076}
+
+% swatches for the color code table
+\definecolor{cBlack}{RGB}{20,20,20}
+\definecolor{cBrown}{RGB}{121,68,30}
+\definecolor{cRed}{RGB}{200,30,30}
+\definecolor{cOrange}{RGB}{240,130,20}
+\definecolor{cYellow}{RGB}{240,220,40}
+\definecolor{cGreen}{RGB}{40,150,60}
+\definecolor{cBlue}{RGB}{40,80,200}
+\definecolor{cViolet}{RGB}{140,60,170}
+\definecolor{cGray}{RGB}{130,130,130}
+\definecolor{cWhite}{RGB}{245,245,245}
+\definecolor{cGold}{RGB}{200,165,50}
+\definecolor{cSilver}{RGB}{190,190,195}
+
+\begin{document}
+\color{ink}
+
+% ------------------------------------------------------------------
+% Title page
+% ------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  {\color{ink}\rule{\textwidth}{3pt}\par}
+  \vspace{0.8em}
+  {\large Technical University of Cluj-Napoca\par}
+  {\large Faculty of Automation and Computer Science\par}
+  {\large\color{muted}Pattern Recognition Systems\par}
+
+  \vspace{2.2cm}
+
+  {\Huge\bfseries\color{ink}Automatic Resistance Estimation\\ from Color Images of Resistors\par}
+  \vspace{0.5em}
+  {\color{accent}\rule{2.4cm}{3pt}\par}
+
+  \vspace{1.2cm}
+
+  \includegraphics[width=0.92\textwidth]{images/resistors_crop.jpg}\par
+  {\footnotesize\color{muted}Photo: Evan-Amos, Wikimedia Commons, public domain\par}
+
+  \vspace{1.2cm}
+
+  {\Large Project documentation\par}
+  {\large\color{muted}Introduction and theoretical background\par}
+
+  \vfill
+
+  \begin{tabular}{rl}
+    \textbf{Student:}  & Lucacel Marius \\
+    \textbf{Group:}    & 30443 \\
+  \end{tabular}
+
+  \vspace{1cm}
+
+  {\large Academic year 2026--2027\par}
+  \vspace{0.6em}
+  {\color{ink}\rule{\textwidth}{3pt}\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------
+% 1. Introduction
+% ------------------------------------------------------------------
+\section{Introduction}
+
+\textbf{Context.} The resistance of an axial resistor is encoded by colored bands following a standard color code \cite{iec60063,wpcolor}. Reading it automatically is a small but complete pattern recognition problem: acquisition, segmentation, feature extraction, classification of each band color, and decoding.
+
+\textbf{Task.} \emph{Input:} a color photograph of one resistor (two digit bands and a multiplier) on a close-up photo background, at any in-plane orientation. \emph{Output:} the resistance in ohms and the tolerance.
+
+\textbf{Issues.} (1)~finding the resistor in the photo and separating the bands from the body; (2)~any orientation, including $180^\circ$ flips that reverse the band order; (3)~color variation from glare and illumination, and similar colors (brown/red/orange, gold/yellow); (4)~one wrong band gives a wrong value.
+
+\textbf{Objectives.} (O1)~review work and datasets; (O2)~build the pipeline of Fig.~\ref{fig:pipeline}; (O3)~compare two classifiers (k-NN, SVM) in two color spaces (HSV, CIELAB); (O4)~visualize the color features with PCA; (O5)~evaluate at band and resistor level.
+
+\textbf{Structure.} Section~2 gives the background: color code, datasets, related work since 2020, methods, PCA, and the possible solutions. Section~3 explains the chosen algorithm and pipeline. Implementation and results follow in the next stages.
+
+% ------------------------------------------------------------------
+% 2. Theoretical background
+% ------------------------------------------------------------------
+\section{Theoretical background}
+
+\begin{callout}
+\textbf{In short:} the color code gives the value; recent work uses CNNs and detectors; we use a simpler classical pipeline with a trained color classifier.
+\end{callout}
+
+\subsection{The resistor color code}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (img) at (0,0)
+      {\includegraphics[width=0.98\textwidth]{images/resistors_crop.jpg}};
+    \begin{scope}[x={(img.south east)},y={(img.north west)}]
+      \foreach \x/\t/\d in {0.14/39\,k$\Omega$/\uparrow, 0.30/47\,$\Omega$/\downarrow,
+                            0.435/1.5\,k$\Omega$/\downarrow, 0.568/100\,$\Omega$/\uparrow,
+                            0.711/2.2\,k$\Omega$/\uparrow, 0.846/47\,k$\Omega$/\downarrow}
+        \node[font=\footnotesize,align=center,anchor=north] at (\x,-0.03) {\t\\[-1pt] read $\d$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Six axial resistors on a white background (public domain photo by Evan-Amos \cite{evanamos}), with their true values; all are $\pm5\%$ (gold band). The arrow shows the reading direction, from the end away from the gold band toward it: the resistors appear in both orientations.}
+  \label{fig:resistor}
+\end{figure}
+
+Example: the second resistor (yellow, violet, black, gold) is $(10\cdot4+7)\cdot10^{0}=47\ \Omega\ \pm5\%$. Table~\ref{tab:code} gives the code for all colors.
+
+\begin{table}[!ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.2pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{l*{12}{c}}
+    \toprule
+    & \cellcolor{cBlack}\phantom{Orange} & \cellcolor{cBrown}\phantom{Orange} & \cellcolor{cRed}\phantom{Orange} & \cellcolor{cOrange}\phantom{Orange} & \cellcolor{cYellow}\phantom{Orange} & \cellcolor{cGreen}\phantom{Orange} & \cellcolor{cBlue}\phantom{Orange} & \cellcolor{cViolet}\phantom{Orange} & \cellcolor{cGray}\phantom{Orange} & \cellcolor{cWhite}\phantom{Orange} & \cellcolor{cGold}\phantom{Orange} & \cellcolor{cSilver}\phantom{Orange} \\
+    \scriptsize Color & \scriptsize Black & \scriptsize Brown & \scriptsize Red & \scriptsize Orange & \scriptsize Yellow & \scriptsize Green & \scriptsize Blue & \scriptsize Violet & \scriptsize Gray & \scriptsize White & \scriptsize Gold & \scriptsize Silver \\
+    \midrule
+    Digit & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & -- & -- \\
+    Multiplier & $10^{0}$ & $10^{1}$ & $10^{2}$ & $10^{3}$ & $10^{4}$ & $10^{5}$ & $10^{6}$ & $10^{7}$ & $10^{8}$ & $10^{9}$ & $10^{-1}$ & $10^{-2}$ \\
+    Tolerance (\%) & -- & 1 & 2 & 0.05 & 0.02 & 0.5 & 0.25 & 0.1 & 0.01 & -- & 5 & 10 \\
+    \bottomrule
+  \end{tabular}}
+  \caption{The resistor color code \cite{wpcolor}. The tolerances of orange, yellow and gray are rarely used.}
+  \label{tab:code}
+\end{table}
+
+
+\subsection{Datasets}
+
+\begin{table}[H]
+  \centering\small
+  \rowcolors{2}{graylight}{white}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.6cm}}
+    \toprule
+    \rowcolor{ink}\hcell{Dataset} & \hcell{Content} & \hcell{Annotation} & \hcell{Public} \\
+    \midrule
+    what-the-ohm / Kaggle \cite{whattheohm} & 1,270 USB-microscope images of 4- and 5-band resistors (67 + 60 values) & labels for band recognition & yes \\
+    Resistor\_value v3 \cite{roboflow} & 510 close-up photos, 4-band, 51 values (used here) & box and color per band; value in file name & yes (free account) \\
+    ResistorNet \cite{resistornet} & 2,881 photos in the Kaggle download (the README says 3,025), 37 classes (value and power rating) & class labels & yes \\
+    HiRes \cite{hires2026} & 3,000 detection images (public Roboflow sets and own photos); 906 band-segmentation images & boxes, band masks & yes (GitHub) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Datasets for resistor reading.}
+  \label{tab:datasets}
+\end{table}
+
+\subsection{Related work since 2020}
+
+\begin{table}[H]
+  \centering\small
+  \rowcolors{2}{graylight}{white}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}}
+    \toprule
+    \rowcolor{ink}\hcell{Work} & \hcell{Method} & \hcell{Data} & \hcell{Result} \\
+    \midrule
+    Wibawanto et al., 2023 \cite{aco2023} & ant colony optimization (no deep learning) & 20 resistor images & 85\% accuracy, 43 s \\
+    Caoile, 2026 (JETSUR) \cite{jetsur} & lightweight CNN, whole-image classification, 4 and 5 bands & about 1,200 images & 90.1\% validation; about 72\% in real time under poor light \\
+    AlHamidi et al., 2026 (HiRes) \cite{hires2026} & YOLOv8n + UNet++ + axis projection & 106 test images, 4 and 5 bands & 85.8\% end-to-end (4-band 90.4\%, 5-band 81.5\%) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recent work, results as reported (data and tasks differ, so not directly comparable). Older references: HSV color matching on mobile devices, 2018 \cite{demir2018}; the ResistorNet repository reports 82\% with an InceptionV4 CNN on its own dataset (undated) \cite{resistornet}.}
+  \label{tab:related}
+\end{table}
+
+The reported accuracies are all around 85--90\% on the authors' own test sets. \cite{jetsur} finds its CNN sensitive to illumination changes and misalignment, and \cite{hires2026} lists lighting, orientation, scale and background as the difficulty. The author of \cite{whattheohm} notes that a resistor in an arbitrary orientation makes it unclear which band is the first one.
+\subsection{Methods}
+
+\begin{itemize}
+  \item \textbf{Segmentation and alignment:} separate the resistor from the background, find its long axis and rotate it to horizontal; \cite{hires2026} then extracts the bands along this axis.
+  \item \textbf{Features:} mean color of a window at each band center, in RGB, HSV \cite{demir2018} or CIELAB, which outperformed nine other spaces (HSV second) on 12 image datasets for material classification \cite{bello2016}.
+  \item \textbf{Classifiers} \cite{duda2001,sklearn}: k-NN (majority of the $k$ nearest samples \cite{cover1967}); SVM (maximum margin \cite{cortes1995}).
+  \item \textbf{Evaluation:} train/test split or cross-validation, confusion matrix, accuracy per band and per resistor ($\approx p^3$ for three value bands of accuracy $p$).
+\end{itemize}
+
+\subsection{PCA and alternatives}
+
+\textbf{PCA} \cite{jolliffe2002} finds the directions in which the data varies most. For band features $\mathbf{x}_i$ (mean $L,a,b$ or $H,S,V$):
+\begin{enumerate}[label=\arabic*.,itemsep=1pt]
+  \item Center the data: $\tilde{\mathbf{x}}_i=\mathbf{x}_i-\boldsymbol\mu$.
+  \item Compute the covariance $C=\frac{1}{N-1}\sum_i\tilde{\mathbf{x}}_i\tilde{\mathbf{x}}_i^{\top}$ and its eigenvectors $\mathbf{v}_k$ (eigenvalues $\lambda_1\ge\lambda_2\ge\dots$).
+  \item Project on the first two: $\mathbf{z}=[\mathbf{v}_1\,\mathbf{v}_2]^{\top}\tilde{\mathbf{x}}$. This keeps $\sum_{k\le2}\lambda_k/\sum_k\lambda_k$ of the variance.
+\end{enumerate}
+\textbf{Our use:} plot the bands by class and see which colors overlap before training.
+
+\textbf{Alternatives to PCA:}
+\begin{itemize}
+  \item \textbf{LDA} \cite{fisher1936}: supervised; maximizes the spread between classes relative to the spread inside them.
+  \item \textbf{Isomap} \cite{tenenbaum2000}: nearest-neighbor graph, geodesic distances, then multidimensional scaling; unfolds curved structure.
+  \item \textbf{t-SNE} \cite{vandermaaten2008}: keeps local neighborhoods, gives clear clusters, but not global distances; for visualization only.
+\end{itemize}
+
+\subsection{Possible solutions and selected approach}
+
+\begin{table}[H]
+  \centering\small
+  \rowcolors{2}{graylight}{white}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.4cm}}
+    \toprule
+    \rowcolor{ink}\hcell{Solution} & \hcell{Training data} & \hcell{Robust to scene} & \hcell{Interpretable} \\
+    \midrule
+    S1 Rule-based, HSV ranges \cite{demir2018} & none & low & high \\
+    \textbf{S2 Classical + trained classifier} & small & medium & high \\
+    S3 Deep learning (CNN, detection, segmentation) \cite{hires2026,jetsur} & large & high & low \\
+    \bottomrule
+  \end{tabular}
+  \caption{Possible solutions; the project follows S2.}
+  \label{tab:solutions}
+\end{table}
+
+The project follows S2: it needs only a small dataset and every decision can be inspected. A learned detector (S3) can later replace only the segmentation stage.
+
+\textbf{Limitations and extensions.} The first version covers one 4-band resistor per photo (two digit bands, a multiplier and a gold $\pm5\%$ tolerance band) on close-up photos. Results are measured on Resistor\_value only, so they cover its 51 values and its camera setup, and its labels are human-made (the labeled boxes disagree with the file name in 33 of 510 photos). Possible extensions: other backgrounds and lighting, five-band resistors, several resistors per image with a learned detector.
+
+% ------------------------------------------------------------------
+% 3. Proposed approach
+% ------------------------------------------------------------------
+\section{Proposed approach: algorithm and pipeline}
+
+The chosen solution is S2, in five stages (Fig.~\ref{fig:pipeline}); Fig.~\ref{fig:demo} shows stages 1--3 on one photo.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.2cm,
+      box/.style={draw=grayline,fill=graylight,rounded corners=2pt,align=center,font=\scriptsize,minimum height=0.95cm,minimum width=1.6cm,inner sep=2pt},
+      arr/.style={-{Latex[length=1.6mm]}}]
+    \node[box,minimum width=2.4cm,fill=accent,draw=accent,text=white] (a) {1 Locate and\\segment};
+    \node[box,minimum width=2.4cm,right=0.35cm of a] (b) {2 Align\\(rotate)};
+    \node[box,minimum width=2.4cm,right=0.35cm of b] (c) {3 Find\\the bands};
+    \node[box,minimum width=2.4cm,right=0.35cm of c] (d) {4 Classify\\band colors};
+    \node[box,minimum width=2.4cm,right=0.35cm of d] (e) {5 Compute\\the value};
+    \foreach \u/\v in {a/b,b/c,c/d,d/e} {\draw[arr] (\u) -- (\v);}
+  \end{tikzpicture}
+  \caption{The recognition pipeline. Only stage 1 depends on the type of background.}
+  \label{fig:pipeline}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Locate and segment the resistor.} A large median filter estimates the background, where a small object disappears. Every pixel gets the distance $\Delta E(p)=\lVert \mathrm{Lab}(p)-\mathrm{Lab}_{bg}(p)\rVert$ to this estimate, which is thresholded with Otsu's method \cite{otsu1979}. An opening removes thin wires and grid lines, and the largest blob near the image center, with its convex hull, is the resistor mask.
+  \item \textbf{Align.} We fit the minimum-area rectangle around the resistor mask and rotate the image so that its long side is horizontal, whatever the original orientation.
+  \item \textbf{Find the bands.} Along the horizontal axis, each column gets a score: how different the color of its central rows is from the body color (the median CIELAB color inside the mask), weighted by saturation. The seven strongest peaks of this score are kept as band candidates; some of them are false (end caps, glare, wires).
+  \item \textbf{Classify the band colors.} Each candidate is described by the median color of a small window at its center, $(H,S,V)$ or $(L,a,b)$, plus its difference from the body color of the same photo (a per-photo white balance). A classifier trained on labeled bands gives each candidate a probability for every color and for \emph{none} (not a band). We compare k-NN and an SVM, each in HSV and in CIELAB, and plot the features with PCA to see which colors overlap.
+  \item \textbf{Compute the value.} Among the candidates we choose the four bands, and their colors, that together form the most likely valid code: two digit colors, a multiplier, and gold last, in either reading direction (this replaces a separate flip check). Then: $R=(10\,d_1+d_2)\cdot10^{m}\ \Omega$.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pipeline_demo_r2.png}
+  \caption{Stages 1--3 on the second resistor of Fig.~\ref{fig:resistor} (47\,$\Omega$): input, mask, aligned image with the detected bands (red), and the color distance to the body along the axis; the dashed line is the detection threshold. The gold band has low contrast with the beige body and only just exceeds it.}
+  \label{fig:demo}
+\end{figure}
+
+\textbf{Evaluation.} About 10 of the 51 values are held out as a final test; the other values are used for 5-fold cross-validation grouped by value (photos of one value never appear on both sides). We report the accuracy per band and per complete resistor, and the confusion matrix.
+
+\subsection{Results}
+
+All numbers use 5-fold cross-validation grouped by resistor value, except the final test, which uses 10 values (100 photos) that were set aside before choosing the model. The stage 1--3 settings were tuned by eye on some of the photos, so the numbers are a first estimate.
+
+\begin{table}[H]
+  \centering\small
+  \rowcolors{2}{graylight}{white}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{5.9cm}rrrr}
+    \toprule
+    \rowcolor{ink}\hcell{Measure} & \hcell{CIELAB k-NN} & \hcell{CIELAB SVM} & \hcell{HSV k-NN} & \hcell{HSV SVM} \\
+    \midrule
+    Band color, labeled boxes (2,040 bands) & 90\% & 92\% & 86\% & 88\% \\
+    Band color, detected bands (1,835) & 88\% & 89\% & 87\% & 89\% \\
+    Whole resistor, all 510 photos & 63\% & 64\% & 63\% & 65\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{Accuracy of the four variants. Among their seven candidates, stages 1--3 (no training) find 90\% of the labeled bands (1,835 of 2,040); 373 of the 510 photos have all four.}
+  \label{tab:results}
+\end{table}
+
+\begin{callout}
+\textbf{Final test.} CIELAB with SVM was best by cross-validation on the 41 training values, so only it was scored on the 10 held-out values (100 photos): band accuracy 92\% and whole-resistor accuracy \textbf{65\%} (65 of 100). The test set was used twice: a first version of the method scored 58 of 100; the two changes since (the \emph{none} class with the joint choice of four bands, and colors relative to the body) were chosen by cross-validation on the training values only. Most failures still come from finding the bands.
+\end{callout}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\textwidth]{figures/pca_bands.png}\hfill
+  \includegraphics[width=0.45\textwidth]{figures/confusion_matrix.png}
+  \caption{Left: band colors (CIELAB) projected with PCA; the two components keep 87\% of the variance. Black, brown and gray sit close together, and gold spreads widely. Right: confusion matrix of CIELAB with SVM (grouped cross-validation); the largest errors are gold and brown mixed both ways, and other colors read as gold.}
+  \label{fig:results}
+\end{figure}
+
+The PCA plot shows the confusions before training: red and orange overlap, black, brown and gray are close, and gold is spread because its shine depends on the light. Compared with the 85--90\% reported in recent work (Table~3), our 65\% on unseen values is lower; those systems use learned detectors and different test sets, so the numbers are not directly comparable.
+
+% ------------------------------------------------------------------
+% Bibliography
+% ------------------------------------------------------------------
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\sloppy
+
+\bibitem{evanamos} Evan-Amos, \emph{Electronic-Axial-Lead-Resistors-Array.jpg}, Wikimedia Commons, public domain. \url{https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.jpg}
+
+\bibitem{iec60063} International Electrotechnical Commission, \emph{IEC 60063:2015, Preferred number series for resistors and capacitors}, 2015. \url{https://webstore.iec.ch/publication/22011}
+
+\bibitem{wpcolor} \emph{Electronic color code}, Wikipedia. \url{https://en.wikipedia.org/wiki/Electronic_color_code}
+
+\bibitem{hires2026} R.~Y.~AlHamidi, A.~A.~Mohamed, M.~A.~Eltayeb, O.~Hasoneh, M.~Shaqfeh, HiRes: A Hierarchical Cascaded Method for Resistor Value Identification, arXiv:2606.30179 [cs.CV], 29 June 2026 (submitted to ICONIP 2026). \url{https://arxiv.org/abs/2606.30179}
+
+\bibitem{jetsur} C.~K.~L.~Caoile, Automatic Resistor Value Detection Using Computer Vision and Machine Learning, \emph{Journal of Engineering and Technology for Sustainability and Resilience (JETSUR)}, 1(1):10--16, 2026. \url{https://doi.org/10.5281/zenodo.20699559}
+
+\bibitem{aco2023} S.~Wibawanto, K.~C.~Kirana, H.~Ramadhan, Ant Colony Optimization for Resistor Color Code Detection, \emph{Knowledge Engineering and Data Science}, 6(1):15--23, 2023. \url{https://doi.org/10.17977/um018v6i12023p15-23}
+
+\bibitem{roboflow} Asfandyar Khan, \emph{Resistor\_value} dataset, version 3 (``Only four band resistors''), Roboflow Universe, 2023, MIT license. \url{https://universe.roboflow.com/asfandyar-khan-sioha/resistor_value}
+
+\bibitem{resistornet} Karabuk University Artificial Intelligence and Deep Learning Laboratory, \emph{ResistorNet-Dataset}, GitHub (repository eralpozcan/ResistorNet-Dataset, undated). \url{https://github.com/eralpozcan/ResistorNet-Dataset}
+
+\bibitem{whattheohm} barrettotte, \emph{what-the-ohm: a deep learning model to identify resistor bands}, GitHub, 2023 (dataset hosted on Kaggle). \url{https://github.com/barrettotte/what-the-ohm}
+
+\bibitem{demir2018} Demir, Çankırlı, Karabatak, Yavariabdi, Mendi, Kusetoğulları, Real-Time Resistor Color Code Recognition using Image Processing in Mobile Devices, \emph{2018 Int.\ Conf.\ on Intelligent Systems (IS)}, pp.~26--30, 2018. \url{https://doi.org/10.1109/IS.2018.8710533}
+
+\bibitem{bello2016} R.~Bello-Cerezo, F.~Bianconi, A.~Fernández, E.~González, F.~Di Maria, Experimental comparison of color spaces for material classification, \emph{J.\ Electronic Imaging}, 25(6):061406, 2016. \url{https://doi.org/10.1117/1.JEI.25.6.061406}
+
+\bibitem{otsu1979} N.~Otsu, A threshold selection method from gray-level histograms, \emph{IEEE Trans.\ Systems, Man, and Cybernetics}, 9(1):62--66, 1979. \url{https://doi.org/10.1109/TSMC.1979.4310076}
+
+\bibitem{duda2001} R.~O.~Duda, P.~E.~Hart, D.~G.~Stork, \emph{Pattern Classification}, 2nd ed., Wiley, 2001. \url{https://openlibrary.org/works/OL454357W}
+
+\bibitem{cover1967} T.~Cover, P.~Hart, Nearest neighbor pattern classification, \emph{IEEE Trans.\ Information Theory}, 13(1):21--27, 1967. \url{https://doi.org/10.1109/TIT.1967.1053964}
+
+\bibitem{cortes1995} C.~Cortes, V.~Vapnik, Support-vector networks, \emph{Machine Learning}, 20(3):273--297, 1995. \url{https://doi.org/10.1007/BF00994018}
+
+\bibitem{sklearn} F.~Pedregosa et al., Scikit-learn: Machine Learning in Python, \emph{J.\ Machine Learning Research}, 12:2825--2830, 2011. \url{https://jmlr.org/papers/v12/pedregosa11a.html}
+
+\bibitem{jolliffe2002} I.~T.~Jolliffe, \emph{Principal Component Analysis}, 2nd ed., Springer, 2002. \url{https://doi.org/10.1007/b98835}
+
+\bibitem{fisher1936} R.~A.~Fisher, The use of multiple measurements in taxonomic problems, \emph{Annals of Eugenics}, 7(2):179--188, 1936. \url{https://doi.org/10.1111/j.1469-1809.1936.tb02137.x}
+
+\bibitem{tenenbaum2000} J.~B.~Tenenbaum, V.~de Silva, J.~C.~Langford, A global geometric framework for nonlinear dimensionality reduction, \emph{Science}, 290(5500):2319--2323, 2000. \url{https://doi.org/10.1126/science.290.5500.2319}
+
+\bibitem{vandermaaten2008} L.~van der Maaten, G.~Hinton, Visualizing data using t-SNE, \emph{J.\ Machine Learning Research}, 9:2579--2605, 2008. \url{https://jmlr.org/papers/v9/vandermaaten08a.html}
+
+\end{thebibliography}
+
+\end{document}

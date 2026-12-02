@@ -1,0 +1,27 @@
+# datasets and downloads (not ours to redistribute, and large)
+data/
+*.zip
+
+# course material (copyrighted) and personal notes
+PRS_labs.pdf
+Resistor Color Code Recognition.md
+
+# generated caches and models
+*.pkl
+__pycache__/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# local tool settings
+.claude/
+
+# sheets of dataset photos from early experiments (ResistorNet license unclear) and scratch images
+figures/locate_sheet*.png
+figures/segment_align_sheet.png
+figures/find_bands_sheet.png
+figures/roboflow_peek.png
